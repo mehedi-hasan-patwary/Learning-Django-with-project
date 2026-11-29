@@ -77,6 +77,20 @@ def view_task_2(request):
 
 
 def view_task_3(request):
-    """Show the task that contain word paper"""
-    tasks=Task.objects.filter(title_icontains="paper")
-    return render(request, "show_task_2.html", {"tasks_6":tasks})
+    # """Show the task that contain word paper"""
+    # tasks=Task.objects.filter(title__icontains="w")
+    # return render(request, "show_task_3.html", {"tasks_6":tasks})
+    
+    tasks=Task.objects.filter(Q(status="PENDING")|Q(status="IN_PROGRESS"))
+    return render(request, "show_task_3.html", {"tasks_6":tasks})
+
+
+"""Related Data Queries""" 
+
+def related_data_query(request):
+    
+    tasks = Task.objects.select_related('details').all()
+    
+    """ prefetch_related (reverse Foreignkey, manytomany)"""
+   
+    return render(request, "related_query.html", {"tasks": tasks})
