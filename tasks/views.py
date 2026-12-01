@@ -10,7 +10,46 @@ from django.db.models import Q,Count,Max,Min,Avg
 # Create your views here.
 
 def manager_dashboard(request):
-    return render(request, "dashboard/manager-dashboard.html")
+    tasks=Task.objects.select_related('details').prefetch_related('assigned_to').all()
+    
+    #getting task count
+    # total_task = tasks.count()
+    # completed_task = Task.objects.filter(status="COMPLETED").count()
+    # in_progress_task = Task.objects.filter(status='IN_PROGRESS').count()
+    # pending_task = Task.objects.filter(status="PENDING").count()
+    
+    type = request.GET.get('type', 'all')
+
+    counts = Task.objects.aggregate(
+        total=Count('id'),
+
+        completed=Count('id', filter=Q(status='COMPLETED')),
+        in_progress=Count('id',filter=Q(status='IN_PROGRESS')),
+        pending=Count('id',filter=Q(status='PENDING'))
+
+    )
+
+    # Retriving task data
+
+    base_query = Task.objects.select_related(
+        'details').prefetch_related('assigned_to')
+
+    if type == 'completed':
+        tasks = base_query.filter(status='COMPLETED')
+    elif type == 'in-progress':
+        tasks = base_query.filter(status='IN_PROGRESS')
+    elif type == 'pending':
+        tasks = base_query.filter(status='PENDING')
+    elif type == 'all':
+        tasks = base_query.all()
+
+    context={
+
+        "tasks":tasks,
+        "counts":counts
+    }
+
+    return render(request, "dashboard/manager-dashboard.html",context)
 
 
 def user_dashboard(request):
