@@ -87,6 +87,19 @@ def create_task_2(request):
 
 
 
+def update_task_(request):
+    # employees=Employee.objects.all()
+    form=TaskModelForm()
+
+
+    if request.method == "POST":
+        form = TaskModelForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return render(request, 'task_4.html', {"form": form, "message": "task added successfully"})
+
+
+
 
 
     context={"form":form}
