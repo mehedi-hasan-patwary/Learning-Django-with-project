@@ -97,6 +97,8 @@ DATABASES = {
 
 
 
+
+
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
 
@@ -159,15 +161,43 @@ STATICFILES_DIRS=[
 
 # Email Configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
-        'OPTIONS': {
-            'host': config('host'),
-            'port': config('port', cast=int),
-            'username': config('username'),
-            'password': config('password'),
-            'use_tls': config('use_tls', cast=bool),
-        },
-    },
-}
+# MAILERS = {
+#     'default': {
+#         'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+#         'OPTIONS': {
+#             'host': config('host'),
+#             'port': config('port', cast=int),
+#             'username': config('username'),
+#             'password': config('password').replace(' ',''),
+#             'use_tls': config('use_tls', cast=bool),
+#         },
+#     },
+# }
+
+
+# 'BACKEND'='django.core.mail.backends.smtp.EmailBackend'
+# 'host'= config('host')
+# 'use_tls'=config('use_tls', cast=bool)
+# 'password'= config('password')
+# 'username'= config('username')
+# 'port'= config('port', cast=int),
+
+
+# Email Configuration
+
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+
+EMAIL_HOST = config('EMAIL_HOST')
+EMAIL_PORT = config('EMAIL_PORT', cast=int)
+EMAIL_USE_TLS = config('EMAIL_USE_TLS', cast=bool)
+
+EMAIL_HOST_USER = config('EMAIL_HOST_USER')
+EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD')
+
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+
+FRONTEND_URL = "http://127.0.0.1:8000"
+
+
+# FRONTEND_URL ='http://127.0.0.1:8000/'
+FRONTEND_URL = "http://127.0.0.1:8000"
