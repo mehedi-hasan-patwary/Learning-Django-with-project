@@ -1,11 +1,11 @@
 from django.shortcuts import render, redirect,HttpResponse
 from django.contrib.auth.forms import UserCreationForm
-from django.contrib.auth.models import User
+from django.contrib.auth.models import User,Group
 from django.contrib.auth import login, authenticate, logout
 from users.forms import CustomRegistrationForm
 from django.contrib import messages
 from django.contrib.auth.forms import AuthenticationForm
-from users.forms import LoginForm
+from users.forms import LoginForm,AssignRoleForm
 from django.contrib.auth.tokens import default_token_generator
 
 # Create your views here.
@@ -60,3 +60,23 @@ def activate_user(request, user_id, token):
 
     except User.DoesNotExist:
         return HttpResponse('User not found')
+
+
+def admin_dashboard(request):
+    users = User.objects.prefetch_related('groups').all()  #changed
+    return render(request, 'admin/dashboard.html',{"users":users})
+
+def assign_role(request, user_id):
+    user = User.objects.get(id=user_id)
+    form = AssignRoleForm()
+
+    if request.method == 'POST':
+        form = AssignRoleForm(request.POST)
+        if form.is_valid():
+            role = form.cleaned_data.get('role')
+            user.groups.clear()  # Remove old roles
+            user.groups.add(role)
+            messages.success(request, f"User {user.username} has been assigned to the {role.name} role")
+            return redirect('admin-dashboard')
+
+    return render(request, 'admin/assign_role.html', {"form": form})
