@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Related Query</title>
+</head>
+<body>
+
+    {% for task in tasks %}
+      <li>
+        <p>{{ task.title }}</p>
+        <span>{{ task.details.priority }}</span>
+      </li>
+    {% endfor %}
+
+</body>
+</html>
