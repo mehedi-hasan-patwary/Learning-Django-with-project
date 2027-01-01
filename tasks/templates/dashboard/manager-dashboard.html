@@ -8,7 +8,8 @@
 <div class="bg-white rounded-xl shadow-sm">
 
     <!-- Table Header -->
-    <div class="grid grid-cols-5 p-4 border-b border-gray-100 text-sm text-gray-500">
+   <div class="grid p-4 border-b border-gray-100 text-sm text-gray-500"
+     style="grid-template-columns: 2fr 1fr 1fr 1fr 1fr;">
         <div>TASK TITLE</div>
         <div>PRIORITY</div>
         <div>TEAM</div>
@@ -21,7 +22,7 @@
 
         {% for task in tasks %}
 
-        <div class="grid grid-cols-5 gap-4 p-4 items-center">
+        <div class="grid gap-4 p-4 items-center "style="grid-template-columns: 2fr 1fr 1fr 1fr 1fr;">
 
             <!-- Task Title -->
             <div class="flex items-center gap-2">

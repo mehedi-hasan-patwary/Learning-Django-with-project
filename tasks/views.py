@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from django.http import HttpResponse
-from tasks.forms import TaskForm,TaskModelForm
+from tasks.forms import TaskForm,TaskModelForm,TaskDetailModelForm
 from tasks.models import Employee, Task, TaskDetail, Project
 # from tasks.models import *
 from datetime import date
@@ -76,14 +76,33 @@ def test_3(request):
 def create_task(request):
     return render(request,'task_form.html')
 
+# def create_task_2(request):
+#     form = TaskModelForm()
+
+#     if request.method == "POST":
+#         form = TaskModelForm(request.POST)
+#         task_detail_form=TaskDetailModelForm(request.POST,request.FILES)
+
+#         if form.is_valid():
+#             form.save()
+#             return render(request, 'task_4.html', {
+#                 "form": form,
+#                 "message": "Task added successfully"
+#             })
+
+#     context = {"form": form}
+#     return render(request, 'task_4.html', context)
+
 def create_task_2(request):
+
     form = TaskModelForm()
 
     if request.method == "POST":
-        form = TaskModelForm(request.POST)
+        form = TaskModelForm(request.POST, request.FILES)  # Changed
 
         if form.is_valid():
             form.save()
+
             return render(request, 'task_4.html', {
                 "form": form,
                 "message": "Task added successfully"
@@ -98,7 +117,7 @@ def update_task_(request):
 
 
     if request.method == "POST":
-        form = TaskModelForm(request.POST)
+        form = TaskModelForm(request.POST,)
         if form.is_valid():
             form.save()
             return render(request, 'task_4.html', {"form": form, "message": "task added successfully"})

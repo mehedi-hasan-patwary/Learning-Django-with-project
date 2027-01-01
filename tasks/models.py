@@ -53,7 +53,8 @@ class TaskDetail(models.Model):
     task = models.OneToOneField(
         Task,
         on_delete=models.DO_NOTHING,related_name='details'  
-    )
+    ) 
+    asset=models.ImageField(upload_to='task',blank=True,null=True)
 
     assigned_to = models.CharField(max_length=100)
     
