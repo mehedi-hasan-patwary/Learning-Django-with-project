@@ -26,6 +26,7 @@ class Task(models.Model):
         
     
     assigned_to = models.ManyToManyField(Employee,related_name='tasks')
+    asset=models.ImageField(upload_to='tasks_asset',blank=True,null=True)
     title = models.CharField(max_length=250)
     description = models.TextField()
     due_date = models.DateField()
@@ -55,7 +56,7 @@ class TaskDetail(models.Model):
     )
 
     assigned_to = models.CharField(max_length=100)
-
+    
     priority = models.CharField(
         max_length=1,
         choices=PRIORITY_OPTIONS,

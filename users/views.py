@@ -70,7 +70,7 @@ def activate_user(request, user_id, token):
 
     except User.DoesNotExist:
         return HttpResponse('User not found')
-
+ 
 
 
 @user_passes_test(is_admin, login_url='no-permission')

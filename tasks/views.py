@@ -6,6 +6,8 @@ from tasks.models import Employee, Task, TaskDetail, Project
 from datetime import date
 from django.db.models import Q,Count,Max,Min,Avg
 
+from django.shortcuts import render, get_object_or_404
+
 
 # Create your views here.
 
@@ -75,17 +77,20 @@ def create_task(request):
     return render(request,'task_form.html')
 
 def create_task_2(request):
-    # employees=Employee.objects.all()
-    form=TaskModelForm()
-
+    form = TaskModelForm()
 
     if request.method == "POST":
         form = TaskModelForm(request.POST)
+
         if form.is_valid():
             form.save()
-            return render(request, 'task_4.html', {"form": form, "message": "task added successfully"})
+            return render(request, 'task_4.html', {
+                "form": form,
+                "message": "Task added successfully"
+            })
 
-
+    context = {"form": form}
+    return render(request, 'task_4.html', context)
 
 def update_task_(request):
     # employees=Employee.objects.all()
@@ -146,3 +151,27 @@ def related_data_query(request):
     """ prefetch_related (reverse Foreignkey, manytomany)"""
    
     return render(request, "related_query.html", {"tasks": tasks})
+
+
+
+#nicher gulo gpt:
+
+def task_details(request, task_id):
+
+    task = get_object_or_404(
+        Task.objects.select_related('details', 'project').prefetch_related('assigned_to'),
+        id=task_id
+    )
+
+    # Get TaskDetail if it exists
+    try:
+        details = task.details
+    except TaskDetail.DoesNotExist:
+        details = None
+
+    context = {
+        "task": task,
+        "details": details,
+    }
+
+    return render(request, 'task-details.html', context)
